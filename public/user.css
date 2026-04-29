@@ -1,0 +1,337 @@
+:root {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --border: #e5e7eb;
+  --radius: 1rem;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* 🌙 Theme toggle */
+.theme-toggle {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.2rem;
+  background: var(--card);
+  cursor: pointer;
+  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.05);
+}
+
+/* 🧾 Card */
+.user-details {
+  max-width: 56rem;
+  margin: auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1.2rem 2.5rem rgba(0,0,0,0.08);
+}
+
+/* 🎨 Cover */
+.cover {
+  height: clamp(9rem, 20vw, 11rem);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+/* 👤 Profile layout */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) 1fr;
+  gap: 1.5rem;
+  padding: 0 2rem 2rem;
+  margin-top: -5rem;
+}
+
+/* 🖼 Avatar */
+/* .avatar {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar img {
+  width: 100%;
+  max-width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0.35rem solid var(--card);
+  transition: transform 0.3s;
+}
+.avatar img:hover {
+  transform: scale(1.05);
+} */
+.avatar {
+  max-width: 15rem;              /* responsive size */
+  aspect-ratio: 1 / 1;       /* force square */
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+    transition: transform 0.3s;
+
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* prevents stretching */
+  border-radius: 50%;
+  display: block;
+}
+.avatar {
+  border: 0.35rem solid #fff;
+  box-shadow: 0 0.8rem 2rem rgba(0,0,0,0.15);
+}
+
+.avatar img:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+.avatar {
+  width: clamp(7rem, 22vw, 10rem);
+}
+/* 🧠 About */
+.about h3 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  margin: 0 0 0.3rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  margin-right: 0.4rem;
+  color: #fff;
+}
+
+.admin { background: #dc2626; }
+.developer { background: #2563eb; }
+
+.role {
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0.6rem 0;
+}
+
+.skills,
+.location {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ☎ Contact */
+.contact-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact-details p {
+  margin: 0.4rem 0;
+}
+
+/* 🔘 Buttons */
+.btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 1.2rem 2rem;
+}
+
+.btns button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btns button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btns button:first-child {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btns .danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* 🪟 Modal */
+ .modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: rgba(0,0,0,0.55);
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s;
+} 
+/* 🪟 Modal Improvements */
+.modal-content {
+  background: var(--card);
+  padding: 1.8rem;
+  border-radius: 1rem;
+  width: min(92%, 30rem);
+  box-shadow: 0 1rem 3rem rgba(0,0,0,0.2);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+/* 🧾 Form layout */
+.modal-content form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* ✏ Inputs */
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="file"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.modal-content input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.15rem rgba(37,99,235,0.25);
+}
+
+/* 📷 Avatar preview */
+.avatar-preview {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.avatar-preview img {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  display: none;
+  border: 0.2rem solid var(--border);
+}
+
+/* 🔘 Buttons */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* 📱 Mobile */
+@media (max-width: 30rem) {
+  .form-actions {
+    flex-direction: column;
+  }
+}
+/* 🎬 Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+
+/* 📱 Mobile */
+@media (max-width: 48rem) {
+  .profile {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .btns {
+    justify-content: center;
+  }
+}
+@media (max-width:768px) {
+  .avatar {
+    margin: auto;
+  } 
+}
+@media (min-width:768px) {
+   #name{
+    font-size: 2rem;
+    color: white;
+  }
+}

@@ -1,0 +1,175 @@
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --primary: #2563eb;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #334155;
+}
+/* ---------- HEADER ---------- */
+.page-header {
+  text-align: center;
+  padding: 20px 20px;
+}
+
+.page-header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 5px;
+}
+
+.page-header p {
+  color: #6b7280;
+}
+
+/* ---------- USERS GRID ---------- */
+.users {
+  padding: 5px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* ---------- USER CARD ---------- */
+.user-card {
+  background: var(--card);
+  padding: 25px 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.15);
+}
+
+/* ---------- PROFILE IMAGE ---------- */
+.user-card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* ---------- TEXT ---------- */
+.user-card h3 {
+  margin: 8px 0 6px;
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+/* ---------- ROLE BADGES ---------- */
+.role {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-bottom: 10px;
+    color: #464a54;
+    font-weight: 500;
+
+}
+
+.fullstack { background: #2563eb; }
+.frontend { background: #16a34a; }
+.analyst   { background: #9333ea; }
+
+/* ---------- BUTTON ---------- */
+.detailBtn {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  background: var(--primary);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.detailBtn:hover {
+  background: #1d4ed8;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}
+/* ---------- CONTROLS ---------- */
+.controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+/* ---------- PAGINATION ---------- */
+.pagination {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #e5e7eb;
+}
+
+.pagination button.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* ---------- SKELETON ---------- */
+.skeleton-card {
+  background: #e5e7eb;
+  height: 280px;
+  border-radius: 14px;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+

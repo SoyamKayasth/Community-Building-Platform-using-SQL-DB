@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Community</title>
+  <link rel="stylesheet" href="add.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div class="page-wrapper">
+
+ <!-- THEME TOGGLE -->
+<button
+  class="theme-toggle"
+  id="themeToggle"
+  aria-label="Toggle theme"
+  aria-pressed="false"
+>
+  <i class="fas fa-moon"></i>
+</button>
+
+
+  <!-- Header -->
+  <header class="form-header">
+    <h2 class="heading">Welcome to the Community 👋</h2>
+    <p class="msg">
+      Create your profile so developers can connect and collaborate with you.
+    </p>
+  </header>
+
+  <!-- Form Card -->
+  <div class="form-container">
+    <form id="joinForm">
+
+      <!-- STEP 1 -->
+      <section class="form-step active">
+        <h3>Basic Information</h3>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="username">Full Name</label>
+            <input id="username" name="username" type="text" placeholder="John Doe" maxlength="30" />
+          </div>
+
+          <div class="form-field">
+            <label for="role">Your Role</label>
+            <input id="role" name="role" type="text" placeholder="Developer, Data Analyst" maxlength="20" />
+          </div>
+
+          <div class="form-field full">
+            <label for="skills">Skills</label>
+            <input id="skills" name="skills" type="text" placeholder="HTML, CSS, JavaScript" />
+          </div>
+        </div>
+
+        <div class="step-actions end">
+          <button type="button" class="btn primary next">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="form-step">
+        <h3>Contact Details</h3>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="location">Country</label>
+            <input id="location" name="country" type="text" maxlength="10" />
+          </div>
+
+          <div class="form-field">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" />
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="number" maxlength="10" />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="30"/>
+          </div>
+        </div>
+
+        <div class="step-actions between">
+          <button type="button" class="btn ghost prev">Back</button>
+          <button type="button" class="btn primary next">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="form-step">
+        <h3>Security & Profile</h3>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" maxlength="30" />
+            <span class="strength" id="strengthText">Strength: —</span>
+          </div>
+
+          <div class="form-field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPass" type="password" required />
+            <small id="matchMsg"></small>
+          </div>
+
+          <div class="form-field full">
+            <label for="avatarUrl">Profile Image URL</label>
+            <input id="avatarUrl" name="avatar" type="url" placeholder="https://example.com/photo.jpg" />
+            <img id="avatarPreview" class="avatar-preview" alt="Avatar preview" />
+          </div>
+        </div>
+
+        <div class="step-actions between">
+          <button type="button" class="btn ghost prev">Back</button>
+          <button type="submit" class="btn primary">Join Community</button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <p class="form-footer">
+        By joining, you agree to follow our community guidelines.
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<script src="add.js"></script>
+</body>
+</html>

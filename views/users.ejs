@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Members</title>
+  <link rel="stylesheet" href="users.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <%-include("includes/nav.ejs"); %>           
+
+<header class="page-header">
+  <h1>Community Members</h1>
+  <p>Explore developers, analysts, and engineers from our community</p>
+</header>
+
+<section class="users">
+
+  <!-- SEARCH & FILTER -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search by name or skill...">
+
+    <select id="roleFilter">
+      <option value="all">All Roles</option>
+      <option value="fullstack">Full Stack Developer</option>
+      <option value="frontend">Frontend Developer</option>
+      <option value="analyst">Data Analyst</option>
+    </select>
+  </div>
+
+  <!-- USERS GRID -->
+  <div class="users-grid" id="usersGrid"></div>
+
+  <!-- PAGINATION -->
+  <div class="pagination" id="pagination"></div>
+
+</section>
+
+<%- include("includes/footer.ejs") %>
+<!-- USERS DATA FROM SERVER -->
+<script>
+  const rawUsers = <%- JSON.stringify(users || []) %>;
+</script>
+
+<script src="users.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
